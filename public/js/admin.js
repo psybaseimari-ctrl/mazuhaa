@@ -70,7 +70,7 @@
 
     function toast(msg) {
       var t = document.createElement('div');
-      t.className = 'ad-toast';
+      t.className = 'kn-toast';
       t.textContent = msg;
       document.body.appendChild(t);
       setTimeout(function () { t.classList.add('is-out'); }, 2600);
@@ -80,10 +80,10 @@
     function ask(msg, okLabel) {
       return new Promise(function (resolve) {
         var m = document.createElement('div');
-        m.className = 'ad-modal';
-        m.innerHTML = '<div class="ad-dialog" role="dialog"><p>' + esc(msg).replace(/\n/g, '<br>') + '</p>' +
-          '<div class="ad-row"><button type="button" class="ad-btn ad-ghost" data-r="0">やめる</button>' +
-          '<button type="button" class="ad-btn ad-danger" data-r="1">' + esc(okLabel) + '</button></div></div>';
+        m.className = 'kn-modal';
+        m.innerHTML = '<div class="kn-dialog" role="dialog"><p>' + esc(msg).replace(/\n/g, '<br>') + '</p>' +
+          '<div class="kn-row"><button type="button" class="kn-btn kn-ghost" data-r="0">やめる</button>' +
+          '<button type="button" class="kn-btn kn-danger" data-r="1">' + esc(okLabel) + '</button></div></div>';
         m.addEventListener('click', function (e) {
           var b = e.target.closest('[data-r]');
           if (!b) return;
@@ -96,9 +96,9 @@
 
     function setBusy(msg) {
       state.busy = msg;
-      var o = root.querySelector('.ad-busy');
+      var o = root.querySelector('.kn-busy');
       if (msg) {
-        if (!o) { o = document.createElement('div'); o.className = 'ad-busy'; root.appendChild(o); }
+        if (!o) { o = document.createElement('div'); o.className = 'kn-busy'; root.appendChild(o); }
         o.textContent = msg;
       } else if (o) o.remove();
     }
@@ -113,13 +113,13 @@
 
     /* ---------- 画面: ログイン ---------- */
     function viewLogin() {
-      return '<section class="ad-login">' +
+      return '<section class="kn-login">' +
         '<h1>物件の更新</h1>' +
         '<p>パスワードを入れて「入る」を押してください。</p>' +
-        '<form id="ad-login-form">' +
-          '<label class="ad-label" for="ad-pw">パスワード</label>' +
-          '<input id="ad-pw" class="ad-input" type="password" autocomplete="current-password" required>' +
-          '<button class="ad-btn ad-primary ad-wide" type="submit">入る</button>' +
+        '<form id="kn-login-form">' +
+          '<label class="kn-label" for="kn-pw">パスワード</label>' +
+          '<input id="kn-pw" class="kn-input" type="password" autocomplete="current-password" required>' +
+          '<button class="kn-btn kn-primary kn-wide" type="submit">入る</button>' +
         '</form></section>';
     }
 
@@ -128,88 +128,88 @@
       var pub = state.items.filter(function (p) { return p.published; }).length;
       var cards = state.items.map(function (p) {
         var img = p.photos && p.photos[0] ? '<img src="' + esc(B.photoUrl(p.photos[0], api.base)) + '" alt="">' : '<span>写真なし</span>';
-        return '<li class="ad-item' + (p.published ? '' : ' is-off') + '">' +
-          '<div class="ad-item-img">' + img + '</div>' +
-          '<div class="ad-item-main">' +
-            '<span class="ad-badge ' + (p.published ? 'on' : 'off') + '">' + (p.published ? '公開中' : '停止中') + '</span>' +
-            '<div class="ad-item-title">' + esc(p.area) + '　' + esc(p.land_type) + '</div>' +
-            '<div class="ad-item-sub">' + esc(B.formatPrice(p.price_man)) + '・' + esc(B.buildingShort(p)) + '</div>' +
+        return '<li class="kn-item' + (p.published ? '' : ' is-off') + '">' +
+          '<div class="kn-item-img">' + img + '</div>' +
+          '<div class="kn-item-main">' +
+            '<span class="kn-badge ' + (p.published ? 'on' : 'off') + '">' + (p.published ? '公開中' : '停止中') + '</span>' +
+            '<div class="kn-item-title">' + esc(p.area) + '　' + esc(p.land_type) + '</div>' +
+            '<div class="kn-item-sub">' + esc(B.formatPrice(p.price_man)) + '・' + esc(B.buildingShort(p)) + '</div>' +
           '</div>' +
-          '<div class="ad-item-btns">' +
-            '<button type="button" class="ad-btn ad-ghost" data-act="edit" data-id="' + p.id + '">直す</button>' +
+          '<div class="kn-item-btns">' +
+            '<button type="button" class="kn-btn kn-ghost" data-act="edit" data-id="' + p.id + '">直す</button>' +
             (p.published
-              ? '<button type="button" class="ad-btn ad-stop" data-act="off" data-id="' + p.id + '">公開を止める</button>'
-              : '<button type="button" class="ad-btn ad-go" data-act="on" data-id="' + p.id + '">公開する</button>') +
+              ? '<button type="button" class="kn-btn kn-stop" data-act="off" data-id="' + p.id + '">公開を止める</button>'
+              : '<button type="button" class="kn-btn kn-go" data-act="on" data-id="' + p.id + '">公開する</button>') +
           '</div></li>';
       }).join('');
-      return '<header class="ad-head"><h1>物件の更新</h1>' +
-          (api.logout ? '<button type="button" class="ad-link" data-act="logout">終わる（ログアウト）</button>' : '') + '</header>' +
-        '<button type="button" class="ad-btn ad-primary ad-wide ad-new" data-act="new">＋ 新しい物件を登録する</button>' +
-        '<p class="ad-count">登録 ' + state.items.length + '件（公開中 ' + pub + '件）</p>' +
-        (state.items.length ? '<ul class="ad-list">' + cards + '</ul>' : '<p class="ad-empty">まだ物件がありません。上の緑のボタンから登録できます。</p>');
+      return '<header class="kn-head"><h1>物件の更新</h1>' +
+          (api.logout ? '<button type="button" class="kn-link" data-act="logout">終わる（ログアウト）</button>' : '') + '</header>' +
+        '<button type="button" class="kn-btn kn-primary kn-wide kn-new" data-act="new">＋ 新しい物件を登録する</button>' +
+        '<p class="kn-count">登録 ' + state.items.length + '件（公開中 ' + pub + '件）</p>' +
+        (state.items.length ? '<ul class="kn-list">' + cards + '</ul>' : '<p class="kn-empty">まだ物件がありません。上の緑のボタンから登録できます。</p>');
     }
 
     /* ---------- 画面: 入力 ---------- */
     function chips(name, options, current) {
-      return '<div class="ad-chips" role="radiogroup">' + options.map(function (o) {
+      return '<div class="kn-chips" role="radiogroup">' + options.map(function (o) {
         var v = Array.isArray(o) ? o[0] : o, label = Array.isArray(o) ? o[1] : o;
         var on = String(current) === String(v);
-        return '<button type="button" role="radio" aria-checked="' + on + '" class="ad-chip' + (on ? ' is-on' : '') + '" data-chip="' + name + '" data-v="' + esc(v) + '">' + esc(label) + '</button>';
+        return '<button type="button" role="radio" aria-checked="' + on + '" class="kn-chip' + (on ? ' is-on' : '') + '" data-chip="' + name + '" data-v="' + esc(v) + '">' + esc(label) + '</button>';
       }).join('') + '</div>';
     }
 
     function step(n, label, hint, body) {
-      return '<fieldset class="ad-step"><legend><span class="ad-num">' + n + '</span>' + label + '</legend>' +
-        (hint ? '<p class="ad-hint">' + hint + '</p>' : '') + body + '</fieldset>';
+      return '<fieldset class="kn-step"><legend><span class="kn-num">' + n + '</span>' + label + '</legend>' +
+        (hint ? '<p class="kn-hint">' + hint + '</p>' : '') + body + '</fieldset>';
     }
 
     function viewForm() {
       var d = state.draft;
       var photos = d.photos.map(function (k, i) {
-        return '<div class="ad-ph"><img src="' + esc(B.photoUrl(k, api.base)) + '" alt="">' +
-          (i === 0 ? '<span class="ad-ph-top">一覧に出る写真</span>' : '<button type="button" class="ad-ph-btn" data-act="ph-first" data-i="' + i + '">これを一番に</button>') +
-          '<button type="button" class="ad-ph-x" data-act="ph-del" data-i="' + i + '" aria-label="この写真を外す">×</button></div>';
+        return '<div class="kn-ph"><img src="' + esc(B.photoUrl(k, api.base)) + '" alt="">' +
+          (i === 0 ? '<span class="kn-ph-top">一覧に出る写真</span>' : '<button type="button" class="kn-ph-btn" data-act="ph-first" data-i="' + i + '">これを一番に</button>') +
+          '<button type="button" class="kn-ph-x" data-act="ph-del" data-i="' + i + '" aria-label="この写真を外す">×</button></div>';
       }).join('');
       var w = d.building_year ? B.splitWareki(d.building_year) : { era: '昭和', n: '' };
       var n = 1;
 
-      var html = '<header class="ad-head"><h1>' + (d.id ? '物件を直す' : '新しい物件') + '</h1></header>' +
-        '<form id="ad-form" novalidate>' +
+      var html = '<header class="kn-head"><h1>' + (d.id ? '物件を直す' : '新しい物件') + '</h1></header>' +
+        '<form id="kn-form" novalidate>' +
         step(n++, '写真', '2枚あれば十分です。6枚まで入れられます。',
-          '<div class="ad-photos">' + photos + '</div>' +
+          '<div class="kn-photos">' + photos + '</div>' +
           (d.photos.length < MAX_PHOTOS
-            ? '<label class="ad-btn ad-ghost ad-wide ad-file">写真を選ぶ（あと' + (MAX_PHOTOS - d.photos.length) + '枚）<input type="file" accept="image/*" multiple id="ad-file"></label>'
-            : '<p class="ad-hint">6枚入りました。</p>')) +
+            ? '<label class="kn-btn kn-ghost kn-wide kn-file">写真を選ぶ（あと' + (MAX_PHOTOS - d.photos.length) + '枚）<input type="file" accept="image/*" multiple id="kn-file"></label>'
+            : '<p class="kn-hint">6枚入りました。</p>')) +
         step(n++, '場所', '地名まで入れてください。番地は入れません。',
-          '<input class="ad-input" id="f-area" value="' + esc(d.area) + '" placeholder="例：〇〇市 △△町">') +
+          '<input class="kn-input" id="f-area" value="' + esc(d.area) + '" placeholder="例：〇〇市 △△町">') +
         step(n++, '土地の種類', '', chips('land_type', B.LAND_TYPES, d.land_type)) +
         step(n++, '価格', '空にすると「お問い合わせください」と出ます。',
-          '<div class="ad-unit"><input class="ad-input" id="f-price" inputmode="numeric" value="' + esc(d.price_man) + '" placeholder="例：850"><span>万円</span></div>' +
-          '<p class="ad-preview" id="p-price">' + esc(d.price_man !== '' ? B.formatPrice(d.price_man) : '') + '</p>') +
+          '<div class="kn-unit"><input class="kn-input" id="f-price" inputmode="numeric" value="' + esc(d.price_man) + '" placeholder="例：850"><span>万円</span></div>' +
+          '<p class="kn-preview" id="p-price">' + esc(d.price_man !== '' ? B.formatPrice(d.price_man) : '') + '</p>') +
         step(n++, '土地の広さ（分かれば）', '',
-          '<div class="ad-unit"><input class="ad-input" id="f-land-area" inputmode="decimal" value="' + esc(d.land_area) + '" placeholder="例：330"><span>㎡</span></div>' +
-          '<p class="ad-preview" id="p-land-area">' + (d.land_area ? '約' + B.tsubo(d.land_area) + '坪' : '') + '</p>') +
+          '<div class="kn-unit"><input class="kn-input" id="f-land-area" inputmode="decimal" value="' + esc(d.land_area) + '" placeholder="例：330"><span>㎡</span></div>' +
+          '<p class="kn-preview" id="p-land-area">' + (d.land_area ? '約' + B.tsubo(d.land_area) + '坪' : '') + '</p>') +
         step(n++, '建物', '', chips('has_building', [[0, '建物なし'], [1, '建物あり']], d.has_building ? 1 : 0) +
-          (d.has_building ? '<div class="ad-sub">' +
-            '<label class="ad-label">建てた年（分かれば）</label>' +
-            '<div class="ad-unit ad-year"><select class="ad-input" id="f-era">' + B.ERAS.map(function (e) {
+          (d.has_building ? '<div class="kn-sub">' +
+            '<label class="kn-label">建てた年（分かれば）</label>' +
+            '<div class="kn-unit kn-year"><select class="kn-input" id="f-era">' + B.ERAS.map(function (e) {
               return '<option' + (w.era === e.name ? ' selected' : '') + '>' + e.name + '</option>';
-            }).join('') + '</select><input class="ad-input" id="f-year" inputmode="numeric" value="' + esc(w.n) + '" placeholder="例：58"><span>年</span></div>' +
-            '<p class="ad-preview" id="p-year">' + (d.building_year ? d.building_year + '年・' + B.buildingAge(d.building_year) : '') + '</p>' +
-            '<label class="ad-label">構造</label>' + chips('building_structure', B.STRUCTURES, d.building_structure) +
-            '<label class="ad-label" for="f-layout">間取り（分かれば）</label>' +
-            '<input class="ad-input" id="f-layout" value="' + esc(d.building_layout) + '" placeholder="例：4LDK">' +
-            '<label class="ad-label" for="f-barea">建物の広さ（分かれば）</label>' +
-            '<div class="ad-unit"><input class="ad-input" id="f-barea" inputmode="decimal" value="' + esc(d.building_area) + '" placeholder="例：100"><span>㎡</span></div>' +
+            }).join('') + '</select><input class="kn-input" id="f-year" inputmode="numeric" value="' + esc(w.n) + '" placeholder="例：58"><span>年</span></div>' +
+            '<p class="kn-preview" id="p-year">' + (d.building_year ? d.building_year + '年・' + B.buildingAge(d.building_year) : '') + '</p>' +
+            '<label class="kn-label">構造</label>' + chips('building_structure', B.STRUCTURES, d.building_structure) +
+            '<label class="kn-label" for="f-layout">間取り（分かれば）</label>' +
+            '<input class="kn-input" id="f-layout" value="' + esc(d.building_layout) + '" placeholder="例：4LDK">' +
+            '<label class="kn-label" for="f-barea">建物の広さ（分かれば）</label>' +
+            '<div class="kn-unit"><input class="kn-input" id="f-barea" inputmode="decimal" value="' + esc(d.building_area) + '" placeholder="例：100"><span>㎡</span></div>' +
           '</div>' : '')) +
         step(n++, 'ひとこと（なくても可）', '',
-          '<textarea class="ad-input" id="f-comment" rows="3" placeholder="例：日当たり良好。駅まで車で5分。">' + esc(d.comment) + '</textarea>') +
+          '<textarea class="kn-input" id="f-comment" rows="3" placeholder="例：日当たり良好。駅まで車で5分。">' + esc(d.comment) + '</textarea>') +
         step(n++, 'ホームページに', '', chips('published', [[1, 'すぐ出す'], [0, 'まだ出さない']], d.published ? 1 : 0)) +
-        '<div class="ad-actions">' +
-          '<button type="submit" class="ad-btn ad-primary ad-wide">保存する</button>' +
-          '<button type="button" class="ad-btn ad-ghost ad-wide" data-act="cancel">やめて一覧に戻る</button>' +
+        '<div class="kn-actions">' +
+          '<button type="submit" class="kn-btn kn-primary kn-wide">保存する</button>' +
+          '<button type="button" class="kn-btn kn-ghost kn-wide" data-act="cancel">やめて一覧に戻る</button>' +
         '</div>' +
-        (d.id ? '<button type="button" class="ad-link ad-del" data-act="delete">この物件を削除する</button>' : '') +
+        (d.id ? '<button type="button" class="kn-link kn-del" data-act="delete">この物件を削除する</button>' : '') +
         '</form>';
       return html;
     }
@@ -218,8 +218,8 @@
       var html = state.view === 'login' ? viewLogin()
         : state.view === 'list' ? viewList()
         : state.view === 'form' ? viewForm()
-        : '<p class="ad-empty">読み込み中…</p>';
-      root.innerHTML = '<div class="ad-wrap">' + html + '</div>';
+        : '<p class="kn-empty">読み込み中…</p>';
+      root.innerHTML = '<div class="kn-wrap">' + html + '</div>';
       if (state.busy) setBusy(state.busy);
     }
 
@@ -255,7 +255,7 @@
 
     root.addEventListener('change', function (e) {
       if (e.target.id === 'f-era') readYear();
-      if (e.target.id !== 'ad-file') return;
+      if (e.target.id !== 'kn-file') return;
       var files = Array.prototype.slice.call(e.target.files || []);
       var room = MAX_PHOTOS - state.draft.photos.length;
       if (files.length > room) toast('6枚までなので、最初の' + room + '枚だけ入れます');
@@ -272,14 +272,14 @@
 
     root.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (e.target.id === 'ad-login-form') {
-        var pw = root.querySelector('#ad-pw').value;
+      if (e.target.id === 'kn-login-form') {
+        var pw = root.querySelector('#kn-pw').value;
         setBusy('確認しています…');
         api.login(pw).then(function () { setBusy(''); return load(); })
           .catch(function (err) { setBusy(''); toast(err.message || 'パスワードが違います'); });
         return;
       }
-      if (e.target.id !== 'ad-form') return;
+      if (e.target.id !== 'kn-form') return;
       var d = state.draft;
       if (!d.area.trim()) return toast('「場所」を入れてください');
       if (!d.land_type) return toast('「土地の種類」を選んでください');
