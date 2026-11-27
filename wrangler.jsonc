@@ -1,0 +1,21 @@
+{
+  // Cloudflare の設定ファイル
+  "name": "fudosan-site",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fudosan-db",
+      "database_id": "ここに d1 create で出たIDを貼る"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "PHOTOS", "bucket_name": "fudosan-photos" }
+  ],
+  "vars": {
+    // サイトのHTMLをレンタルサーバーに置く場合だけ、そのURLを入れる（例 "https://example.co.jp"）
+    "ALLOWED_ORIGIN": ""
+  }
+}

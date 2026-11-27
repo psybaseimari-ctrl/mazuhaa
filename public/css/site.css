@@ -1,0 +1,28 @@
+/* 見本の会社ページの見た目（自由に作り替えてよい部分） */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141915);--ink:light-dark(#1c211d,#e8ece8);--sub:light-dark(#566058,#a9b4ab);--pine:#2f5d3a;--field:light-dark(#eef3ec,#1b221d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{background:var(--pine);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:64px}
+.logo{font-size:22px;font-weight:700;text-decoration:none;letter-spacing:.04em}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.nav a{text-decoration:none;opacity:.9;padding:10px 0}
+.hero{background:var(--pine);color:#fff;padding:24px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.hero p{margin:0 0 28px;opacity:.9;max-width:30em}
+.hero svg{display:block;width:100%;height:auto}
+.band{padding:clamp(36px,5vw,64px) 0}
+.band.alt{background:var(--field)}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 24px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.info dt{font-weight:700;color:var(--sub);font-size:14px}
+.info dd{margin:0 0 12px;font-size:18px}
+.tel{font-size:clamp(26px,5vw,36px);font-weight:700;white-space:nowrap}
+.foot{background:#1d2a20;color:#cfd8d1;font-size:14px;padding:24px 0}
+.back{display:inline-block;margin:20px 0 4px;color:var(--sub);text-decoration:none;padding:8px 0}
+.note{font-size:13px;color:var(--sub)}
+@media (max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero p{margin-bottom:8px}}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>〇〇不動産｜土地・建物のご相談</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/bukken.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./">〇〇不動産</a>
+  <nav class="nav"><a href="#bukken">物件情報</a><a href="#company">会社案内</a><a href="#contact">お問い合わせ</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>地元の土地と家を、<br>地元の目でご紹介します。</h1>
+    <p>宅地・田畑・山林から建物付きの物件まで。売りたい方、買いたい方、まずはお気軽にご相談ください。</p>
+  </div>
+  <svg viewBox="0 0 560 300" role="img" aria-label="山と田畑と家のイラスト">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7550"/><stop offset="1" stop-color="#5d8f63"/></linearGradient>
+    <linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d97a"/><stop offset="1" stop-color="#9fbf5a"/></linearGradient>
+    <linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c76a"/><stop offset="1" stop-color="#c9a748"/></linearGradient>
+  </defs>
+  <rect width="560" height="300" fill="url(#sky)"/>
+  <circle cx="470" cy="62" r="26" fill="#f6dd8a"/>
+  <path d="M0 170 L90 90 L160 150 L250 70 L350 160 L430 105 L560 175 V300 H0Z" fill="#244a30"/>
+  <path d="M250 70 L275 92 L262 92 L250 82 L238 94 L226 92Z" fill="#e9efe6" opacity=".85"/>
+  <path d="M0 205 C120 175 260 190 560 168 V300 H0Z" fill="url(#f1)"/>
+  <path d="M0 250 C150 220 330 238 560 212 V300 H0Z" fill="url(#f2)"/>
+  <g stroke="#b08f3a" stroke-width="2" opacity=".55" fill="none">
+    <path d="M30 268 C170 244 340 256 540 232"/><path d="M20 286 C170 262 350 272 556 250"/>
+  </g>
+  <g transform="translate(330 150)">
+    <rect x="0" y="34" width="96" height="58" fill="#f4efe4"/>
+    <rect x="58" y="34" width="38" height="58" fill="#e2dccd"/>
+    <path d="M-10 38 L48 0 L106 38Z" fill="#7b3b26"/>
+    <path d="M48 0 L106 38 L96 38 L48 7Z" fill="#5e2c1c"/>
+    <rect x="14" y="52" width="20" height="18" fill="#6d8fa6"/>
+    <rect x="62" y="60" width="18" height="32" fill="#6b4a33"/>
+  </g>
+  <g fill="#2f5d3a"><circle cx="300" cy="196" r="16"/><circle cx="284" cy="204" r="12"/><rect x="297" y="204" width="5" height="16" fill="#4a3a28"/></g>
+</svg>
+
+</div></section>
+
+<!-- ▼ここから下の枠に、更新アプリで登録した物件が自動で出ます -->
+<section class="band" id="bukken"><div class="wrap">
+  <h2>新着物件</h2>
+  <p class="lead">写真を押すと、くわしい情報が見られます。</p>
+  <div id="bukken-list" data-limit="12"></div>
+</div></section>
+<!-- ▲ここまで -->
+
+<section class="band alt" id="company"><div class="wrap">
+  <h2>会社案内</h2>
+  <p class="lead">ここは見本の文章です。自由に書き換えてください。</p>
+  <dl class="info">
+    <div><dt>会社名</dt><dd>〇〇不動産</dd><dt>所在地</dt><dd>〇〇県〇〇市〇〇町1-2-3</dd></div>
+    <div><dt>営業時間</dt><dd>9:00〜18:00（日曜・祝日休み）</dd><dt>免許番号</dt><dd>〇〇県知事（1）第00000号</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <h2>お問い合わせ</h2>
+  <p class="lead">物件のこと、売却のご相談、お電話でどうぞ。</p>
+  <p class="tel"><a href="tel:0000000000">000-000-0000</a></p>
+</div></section>
+
+<footer class="foot"><div class="wrap">© 〇〇不動産</div></footer>
+
+<!-- サイトをレンタルサーバーに置く場合は、次の行の // を消してCloudflareのURLを入れる -->
+<script>// window.BUKKEN_API_BASE = 'https://fudosan-site.xxxx.workers.dev';</script>
+<script src="js/bukken-common.js"></script>
+<script src="js/bukken.js"></script>
+</body>
+</html>
