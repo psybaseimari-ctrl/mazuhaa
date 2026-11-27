@@ -8,7 +8,7 @@
     {
       "binding": "DB",
       "database_name": "fudosan-db",
-      "database_id": "ここに d1 create で出たIDを貼る"
+      "database_id": "282c8c6b-7118-430d-8632-ac3770182827"
     }
   ],
   "r2_buckets": [
