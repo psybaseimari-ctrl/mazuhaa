@@ -1,36 +1,32 @@
 /* 物件一覧・詳細の見た目（どのHTMLに入れても使えるよう bk- で始まる名前にしてある） */
-.bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px}
-.bk-card{display:flex;flex-direction:column;background:#fffdf9;color:#3b2a1e;text-decoration:none;border-radius:18px;overflow:hidden;box-shadow:0 2px 4px rgba(59,42,30,.08),0 14px 30px -18px rgba(59,42,30,.5);transition:transform .25s,box-shadow .25s}
-.bk-card:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 2px 4px rgba(59,42,30,.08),0 22px 40px -18px rgba(59,42,30,.55)}
-.bk-card:focus-visible{outline:3px solid #e8c98f;outline-offset:4px}
-.bk-thumb{position:relative;aspect-ratio:4/3;background:#eadfce;overflow:hidden}
-.bk-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.bk-card:hover .bk-thumb img{transform:scale(1.04)}
-.bk-new{position:absolute;top:12px;left:12px;background:#fffdf9;color:#3b2a1e;font-weight:700;font-size:12.5px;letter-spacing:.1em;padding:4px 12px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.bk-new::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#d0743c;margin-right:6px;vertical-align:1px}
-.bk-noimg{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#9a8672;font-size:14px;background:#eadfce}
-.bk-body{padding:16px 18px 20px;display:grid;gap:4px}
-.bk-type{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#4f6646}
-.bk-type span{font-weight:400;color:#7a6656}
-.bk-area{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;font-size:18px;font-weight:700;line-height:1.4}
-.bk-price{justify-self:start;margin-top:6px;font-size:20px;font-weight:700;color:#3b2a1e;background:#efe2cd;padding:2px 14px;border-radius:8px;white-space:nowrap}
-.bk-size{font-size:13.5px;color:#7a6656}
-.bk-empty{padding:28px;text-align:center;color:#7a6656;background:rgba(59,42,30,.04);border-radius:14px;margin:0}
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:48px 32px}
+.bk-card{display:flex;flex-direction:column;color:#2a2826;text-decoration:none}
+.bk-card:focus-visible{outline:2px solid #5c6b4e;outline-offset:6px}
+.bk-thumb{position:relative;aspect-ratio:4/5;background:#e4e0d8;overflow:hidden}
+.bk-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.92)}
+.bk-card:hover .bk-thumb img{transform:scale(1.035);filter:saturate(1)}
+.bk-new{position:absolute;top:14px;left:14px;background:#fbfaf8;color:#2a2826;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;padding:2px 12px;line-height:1.6}
+.bk-noimg{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#8f897f;font-size:13px;background:#e4e0d8}
+.bk-body{padding:18px 0 0;display:grid;gap:2px}
+.bk-type{font-size:12.5px;color:#77726b;letter-spacing:.08em}
+.bk-type span{margin-left:10px;padding-left:10px;border-left:1px solid #cfcac1}
+.bk-area{font-family:"Shippori Mincho","Yu Mincho",serif;font-weight:600;font-size:18px;letter-spacing:.08em;line-height:1.6}
+.bk-price{font-size:16px;letter-spacing:.06em;white-space:nowrap;margin-top:4px}
+.bk-size{font-size:12.5px;color:#77726b}
+.bk-empty{padding:48px 0;text-align:center;color:#77726b;border-top:1px solid #dcd8d0;border-bottom:1px solid #dcd8d0;margin:0}
 
-.bk-detail{max-width:900px;margin:0 auto}
-.bk-title{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;font-size:clamp(25px,4vw,36px);line-height:1.35;margin:4px 0 6px;text-wrap:balance}
-.bk-bigprice{display:inline-block;font-size:clamp(24px,4.6vw,34px);font-weight:700;color:#3b2a1e;background:#efe2cd;padding:2px 18px;border-radius:10px;margin:0 0 22px}
-.bk-gallery{background:#fffdf9;padding:10px;border-radius:22px;box-shadow:0 14px 30px -18px rgba(59,42,30,.5)}
-.bk-main{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#eadfce}
+.bk-detail{max-width:980px;margin:0 auto}
+.bk-title{font-family:"Shippori Mincho","Yu Mincho",serif;font-weight:600;font-size:clamp(24px,3.6vw,34px);letter-spacing:.08em;line-height:1.6;margin:0 0 4px;text-wrap:balance}
+.bk-bigprice{font-size:clamp(20px,3vw,26px);letter-spacing:.06em;margin:0 0 32px}
+.bk-main{aspect-ratio:3/2;overflow:hidden;background:#e4e0d8}
 .bk-main img{width:100%;height:100%;object-fit:cover;display:block}
-.bk-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
-.bk-th{flex:none;width:88px;height:66px;padding:0;border:3px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:none;opacity:.7;transition:opacity .2s}
-.bk-th.is-on{border-color:#c49a6c;opacity:1}
+.bk-thumbs{display:flex;gap:10px;margin-top:10px;overflow-x:auto;padding:2px}
+.bk-th{flex:none;width:96px;height:64px;padding:0;border:0;overflow:hidden;cursor:pointer;background:none;opacity:.45;transition:opacity .3s;outline-offset:2px}
+.bk-th.is-on{opacity:1;outline:1px solid #2a2826}
 .bk-th img{width:100%;height:100%;object-fit:cover;display:block}
-.bk-comment{position:relative;font-size:17px;line-height:1.9;margin:28px 0;padding:22px 24px 22px 26px;background:#fffdf9;border-radius:16px;border-left:6px solid #6f8a63}
-.bk-table{width:100%;border-collapse:collapse;margin:24px 0 8px;font-size:16px;background:#fffdf9;border-radius:16px;overflow:hidden}
-.bk-table th,.bk-table td{padding:14px 18px;border-bottom:1px solid #eee4d6;text-align:left;vertical-align:top}
-.bk-table tr:last-child th,.bk-table tr:last-child td{border-bottom:0}
-.bk-table th{width:8.5em;color:#7a6656;font-weight:400;white-space:nowrap;background:#f7f0e5}
-.bk-updated{font-size:13px;color:#7a6656}
-@media (max-width:520px){.bk-table th,.bk-table td{padding:12px 12px}.bk-table th{width:6.5em}}
+.bk-comment{font-size:16px;line-height:2.1;margin:40px 0;padding:0 0 0 24px;border-left:1px solid #2a2826}
+.bk-table{width:100%;border-collapse:collapse;margin:24px 0 12px;font-size:14.5px;border-top:1px solid #dcd8d0}
+.bk-table th,.bk-table td{padding:16px 4px;border-bottom:1px solid #dcd8d0;text-align:left;vertical-align:top}
+.bk-table th{width:9em;color:#77726b;font-weight:400;white-space:nowrap}
+.bk-updated{font-size:12.5px;color:#77726b}
+@media (max-width:560px){.bk-grid{gap:40px}.bk-table th{width:6.5em}}
