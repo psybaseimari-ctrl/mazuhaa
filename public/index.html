@@ -3,79 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>〇〇不動産｜土地・建物のご相談</title>
+<title>〇〇不動産｜木のぬくもりを感じる、街の不動産屋さん</title>
+<meta name="description" content="木のぬくもりを感じる街の不動産屋さん。土地・田畑・山林・建物付きの物件をご紹介しています。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/bukken.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="./">〇〇不動産</a>
-  <nav class="nav"><a href="#bukken">物件情報</a><a href="#company">会社案内</a><a href="#contact">お問い合わせ</a></nav>
+  <a class="logo" href="./"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#3b2a1e"/><path d="M9 17 L17 10 L25 17 V25 H9Z" fill="#c49a6c"/><rect x="15" y="19" width="4" height="6" fill="#3b2a1e"/><path d="M22 9 c4 0 5 3 4 5 c-3 0 -5 -2 -4 -5Z" fill="#8fae7d"/></svg><span>〇〇不動産<small>REAL ESTATE &amp; CAFE STYLE</small></span></a>
+  <nav class="nav" aria-label="メニュー"><a href="./#bukken">物件</a><a href="./#about">お店のこと</a><a href="./#flow">ご相談の流れ</a><a href="./#shop">アクセス</a></nav>
 </div></header>
 
+<main>
 <section class="hero"><div class="wrap">
-  <div>
-    <h1>地元の土地と家を、<br>地元の目でご紹介します。</h1>
-    <p>宅地・田畑・山林から建物付きの物件まで。売りたい方、買いたい方、まずはお気軽にご相談ください。</p>
+  <div class="fade">
+    <span class="hand">Welcome</span>
+    <h1><span class="nb">コーヒーを飲むように、</span><span class="nb"><em>気軽に</em>土地の相談を。</span></h1>
+    <p>木のぬくもりのある小さなお店で、宅地・田畑・山林から建物付きの物件まで、地元の不動産をご紹介しています。売りたい方も、買いたい方も、まずはお茶を飲みに来る気持ちでどうぞ。</p>
+    <div class="acts"><a class="btn" href="#bukken">物件を見る</a><a class="btn ghost" href="#shop">お店の場所</a></div>
   </div>
-  <svg viewBox="0 0 560 300" role="img" aria-label="山と田畑と家のイラスト">
+  <div class="scene fade"><svg viewBox="0 0 600 480" role="img" aria-label="木の外壁とグリーンのある、カフェのようなお店の入り口のイラスト">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7550"/><stop offset="1" stop-color="#5d8f63"/></linearGradient>
-    <linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d97a"/><stop offset="1" stop-color="#9fbf5a"/></linearGradient>
-    <linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c76a"/><stop offset="1" stop-color="#c9a748"/></linearGradient>
+    <linearGradient id="sc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dfc4"/><stop offset="1" stop-color="#f7ece0"/></linearGradient>
+    <pattern id="sc-plank" width="26" height="480" patternUnits="userSpaceOnUse">
+      <rect width="26" height="480" fill="#a8774f"/>
+      <rect width="13" height="480" fill="#b5845a"/>
+      <rect x="25" width="1.4" height="480" fill="#7a5236"/>
+      <path d="M6 40 q3 30 0 60 M18 180 q-3 40 0 80 M8 330 q4 30 0 70" stroke="#94673f" stroke-width="1.2" fill="none" opacity=".7"/>
+    </pattern>
+    <linearGradient id="sc-glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#f3b874"/></linearGradient>
+    <linearGradient id="sc-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c3a5"/><stop offset="1" stop-color="#cbb08e"/></linearGradient>
   </defs>
-  <rect width="560" height="300" fill="url(#sky)"/>
-  <circle cx="470" cy="62" r="26" fill="#f6dd8a"/>
-  <path d="M0 170 L90 90 L160 150 L250 70 L350 160 L430 105 L560 175 V300 H0Z" fill="#244a30"/>
-  <path d="M250 70 L275 92 L262 92 L250 82 L238 94 L226 92Z" fill="#e9efe6" opacity=".85"/>
-  <path d="M0 205 C120 175 260 190 560 168 V300 H0Z" fill="url(#f1)"/>
-  <path d="M0 250 C150 220 330 238 560 212 V300 H0Z" fill="url(#f2)"/>
-  <g stroke="#b08f3a" stroke-width="2" opacity=".55" fill="none">
-    <path d="M30 268 C170 244 340 256 540 232"/><path d="M20 286 C170 262 350 272 556 250"/>
+  <rect width="600" height="480" fill="url(#sc-sky)"/>
+  <circle cx="520" cy="70" r="120" fill="#fbe9cf"/>
+  <!-- 建物 -->
+  <rect x="70" y="80" width="470" height="330" fill="url(#sc-plank)"/>
+  <rect x="70" y="80" width="470" height="330" fill="#000" opacity=".04"/>
+  <rect x="58" y="66" width="494" height="20" rx="4" fill="#5a3f2c"/>
+  <!-- 看板 -->
+  <rect x="210" y="98" width="190" height="44" rx="22" fill="#3b2a1e"/>
+  <text x="305" y="127" text-anchor="middle" font-family="Zen Maru Gothic, sans-serif" font-size="19" font-weight="700" fill="#f4e6cf" letter-spacing="3">〇〇不動産</text>
+  <!-- ひさし -->
+  <g>
+    <path d="M92 160 H520 L540 200 H72Z" fill="#6f8a63"/>
+    <g fill="#f4efe6"><path d="M128 160 h38 l6 40 h-42Z"/><path d="M210 160 h38 l4 40 h-42Z"/><path d="M292 160 h38 l2 40 h-42Z"/><path d="M374 160 h38 l0 40 h-42Z"/><path d="M456 160 h38 l-2 40 h-42Z"/></g>
+    <path d="M72 200 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0 q12 12 24 0Z" fill="#6f8a63"/>
   </g>
-  <g transform="translate(330 150)">
-    <rect x="0" y="34" width="96" height="58" fill="#f4efe4"/>
-    <rect x="58" y="34" width="38" height="58" fill="#e2dccd"/>
-    <path d="M-10 38 L48 0 L106 38Z" fill="#7b3b26"/>
-    <path d="M48 0 L106 38 L96 38 L48 7Z" fill="#5e2c1c"/>
-    <rect x="14" y="52" width="20" height="18" fill="#6d8fa6"/>
-    <rect x="62" y="60" width="18" height="32" fill="#6b4a33"/>
+  <!-- 大きな窓 -->
+  <rect x="104" y="222" width="250" height="150" rx="6" fill="#3b2a1e"/>
+  <rect x="112" y="230" width="234" height="134" rx="3" fill="url(#sc-glow)"/>
+  <g stroke="#3b2a1e" stroke-width="2"><path d="M180 230 v-0"/></g>
+  <path d="M190 230 v26" stroke="#3b2a1e" stroke-width="1.5"/><path d="M176 256 h28 l-5 12 h-18Z" fill="#3b2a1e"/><ellipse cx="190" cy="272" rx="18" ry="6" fill="#fff4d6" opacity=".7"/>
+  <path d="M276 230 v34" stroke="#3b2a1e" stroke-width="1.5"/><path d="M263 264 h26 l-5 11 h-16Z" fill="#3b2a1e"/><ellipse cx="276" cy="279" rx="16" ry="5" fill="#fff4d6" opacity=".7"/>
+  <rect x="150" y="318" width="84" height="8" rx="3" fill="#7a5236"/><rect x="160" y="326" width="6" height="38" fill="#7a5236"/><rect x="218" y="326" width="6" height="38" fill="#7a5236"/>
+  <rect x="252" y="300" width="60" height="44" rx="4" fill="#fffdf9" opacity=".9"/><rect x="258" y="306" width="48" height="20" fill="#cfe0c6"/><path d="M258 326 l14-10 10 6 12-10 12 14Z" fill="#8fae7d"/>
+  <rect x="104" y="296" width="250" height="4" fill="#3b2a1e"/>
+  <rect x="104" y="368" width="250" height="10" rx="2" fill="#5a3f2c"/>
+  <!-- 扉 -->
+  <rect x="384" y="214" width="110" height="196" rx="6" fill="#3b2a1e"/>
+  <rect x="392" y="222" width="94" height="188" rx="3" fill="#7a5236"/>
+  <circle cx="439" cy="272" r="30" fill="url(#sc-glow)" stroke="#3b2a1e" stroke-width="6"/>
+  <rect x="404" y="318" width="70" height="72" rx="3" fill="none" stroke="#5a3f2c" stroke-width="3"/>
+  <circle cx="474" cy="330" r="5" fill="#e8c98f"/>
+  <text x="439" y="356" text-anchor="middle" font-family="Caveat, cursive" font-size="18" fill="#f4e6cf">open</text>
+  <!-- 床 -->
+  <rect x="0" y="410" width="600" height="70" fill="url(#sc-floor)"/>
+  <path d="M0 410 H600" stroke="#a88b66" stroke-width="3"/>
+  <!-- 植木 -->
+  <g transform="translate(78 330)">
+    <path d="M10 80 h44 l-6 46 h-32Z" fill="#c9895a"/><rect x="6" y="74" width="52" height="10" rx="3" fill="#b07448"/>
+    <g fill="#5f7d53"><ellipse cx="32" cy="40" rx="18" ry="34"/><ellipse cx="14" cy="54" rx="12" ry="24" transform="rotate(-25 14 54)"/><ellipse cx="50" cy="54" rx="12" ry="24" transform="rotate(25 50 54)"/></g>
+    <g fill="#7d9c6d"><ellipse cx="32" cy="30" rx="8" ry="20"/></g>
   </g>
-  <g fill="#2f5d3a"><circle cx="300" cy="196" r="16"/><circle cx="284" cy="204" r="12"/><rect x="297" y="204" width="5" height="16" fill="#4a3a28"/></g>
+  <g transform="translate(500 360)">
+    <path d="M6 50 h36 l-5 34 h-26Z" fill="#e8dccb"/><rect x="2" y="44" width="44" height="8" rx="3" fill="#d6c7b2"/>
+    <g fill="#6f8a63"><circle cx="24" cy="26" r="20"/><circle cx="10" cy="36" r="12"/><circle cx="38" cy="36" r="12"/></g>
+  </g>
+  <!-- 黒板の立て看板 -->
+  <g transform="translate(250 360)">
+    <path d="M6 112 L22 0 H86 L102 112" stroke="#7a5236" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <rect x="18" y="8" width="72" height="80" rx="4" fill="#2f3a33" stroke="#8a5d3d" stroke-width="5"/>
+    <text x="54" y="36" text-anchor="middle" font-family="Zen Maru Gothic, sans-serif" font-size="13" font-weight="700" fill="#f4efe6">新着物件</text>
+    <text x="54" y="56" text-anchor="middle" font-family="Zen Maru Gothic, sans-serif" font-size="11" fill="#e8c98f">あります</text>
+    <path d="M32 70 q22 8 44 0" stroke="#cfe0c6" stroke-width="2" fill="none"/>
+  </g>
 </svg>
-
+</div>
 </div></section>
 
-<!-- ▼ここから下の枠に、更新アプリで登録した物件が自動で出ます -->
+<!-- ▼この黒板の中に、更新アプリで登録した物件が自動で出ます -->
 <section class="band" id="bukken"><div class="wrap">
-  <h2>新着物件</h2>
-  <p class="lead">写真を押すと、くわしい情報が見られます。</p>
-  <div id="bukken-list" data-limit="12"></div>
+  <div class="board fade">
+    <span class="hand">New arrivals</span>
+    <h2>新着物件</h2>
+    <p class="lead">写真を押すと、くわしい情報が見られます。気になる物件があれば、お気軽にお問い合わせください。</p>
+    <div id="bukken-list" data-limit="12"></div>
+  </div>
 </div></section>
 <!-- ▲ここまで -->
 
-<section class="band alt" id="company"><div class="wrap">
-  <h2>会社案内</h2>
-  <p class="lead">ここは見本の文章です。自由に書き換えてください。</p>
-  <dl class="info">
-    <div><dt>会社名</dt><dd>〇〇不動産</dd><dt>所在地</dt><dd>〇〇県〇〇市〇〇町1-2-3</dd></div>
-    <div><dt>営業時間</dt><dd>9:00〜18:00（日曜・祝日休み）</dd><dt>免許番号</dt><dd>〇〇県知事（1）第00000号</dd></div>
-  </dl>
+<section class="band paper" id="about"><div class="wrap">
+  <span class="hand">About us</span>
+  <h2>小さなお店だからできること</h2>
+  <p class="lead">ここは見本の文章です。お店の想いに合わせて書き換えてください。</p>
+  <div class="points">
+    <div class="point fade">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#e4ebdf"/><path d="M13 20h16v7a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="#6f8a63"/><path d="M29 22h2a3 3 0 0 1 0 6h-2" stroke="#6f8a63" stroke-width="2.4" fill="none"/><path d="M18 11c-2 3 2 4 0 7M23 11c-2 3 2 4 0 7" stroke="#c49a6c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <h3>ゆっくり話せるお店</h3><p>カウンターでお茶を飲みながら、急かさずにお話を伺います。</p>
+    </div>
+    <div class="point fade">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#efe2cd"/><path d="M8 30c6-6 10-6 14-2s8 4 14-2v8H8z" fill="#c49a6c"/><path d="M8 26c5-8 9-10 14-5" stroke="#6f8a63" stroke-width="2.4" fill="none"/><circle cx="30" cy="14" r="4" fill="#e8c98f"/></svg>
+      <h3>土地のことに詳しい</h3><p>宅地だけでなく、田畑や山林のご相談も地元ならではの目でお受けします。</p>
+    </div>
+    <div class="point fade">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#e4ebdf"/><path d="M12 22l10-9 10 9v11H12z" fill="#fffdf9" stroke="#5a3f2c" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 33v-6h6v6" stroke="#5a3f2c" stroke-width="2.4" fill="none"/></svg>
+      <h3>売る・買う・貸す</h3><p>相続した土地や空き家のことなど、どんな小さなことでもご相談ください。</p>
+    </div>
+  </div>
 </div></section>
 
-<section class="band" id="contact"><div class="wrap">
-  <h2>お問い合わせ</h2>
-  <p class="lead">物件のこと、売却のご相談、お電話でどうぞ。</p>
-  <p class="tel"><a href="tel:0000000000">000-000-0000</a></p>
+<section class="band" id="flow"><div class="wrap">
+  <span class="hand">Flow</span>
+  <h2>ご相談の流れ</h2>
+  <p class="lead">はじめての方も安心してお越しください。</p>
+  <ol class="flow fade">
+    <li><b>お問い合わせ</b><span>お電話か、直接お店へどうぞ。</span></li>
+    <li><b>お話を伺います</b><span>ご希望やお悩みをゆっくりお聞きします。</span></li>
+    <li><b>ご案内・査定</b><span>物件のご案内や、土地の査定をします。</span></li>
+    <li><b>ご契約</b><span>納得いただけてから、手続きに進みます。</span></li>
+  </ol>
 </div></section>
 
-<footer class="foot"><div class="wrap">© 〇〇不動産</div></footer>
+<section class="band paper" id="shop"><div class="wrap shop">
+  <div class="fade">
+    <span class="hand">Shop</span>
+    <h2>お店の情報</h2>
+    <dl class="info">
+      <dt>店名</dt><dd>〇〇不動産</dd>
+      <dt>住所</dt><dd>〇〇県〇〇市〇〇町1-2-3</dd>
+      <dt>営業時間</dt><dd>9:00〜18:00</dd>
+      <dt>定休日</dt><dd>水曜日</dd>
+      <dt>駐車場</dt><dd>3台</dd>
+      <dt>免許番号</dt><dd>〇〇県知事（1）第00000号</dd>
+    </dl>
+  </div>
+  <div class="fade"><div class="contact">
+      <span class="hand">Contact</span>
+      <h3>お気軽にお電話ください</h3>
+      <a class="tel" href="tel:0000000000">000-000-0000</a>
+      <p>受付 9:00〜18:00（水曜定休）</p>
+    </div></div>
+</div></section>
+</main>
+
+<footer class="foot wood"><div class="wrap">
+  <a class="logo" href="./"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#3b2a1e"/><path d="M9 17 L17 10 L25 17 V25 H9Z" fill="#c49a6c"/><rect x="15" y="19" width="4" height="6" fill="#3b2a1e"/><path d="M22 9 c4 0 5 3 4 5 c-3 0 -5 -2 -4 -5Z" fill="#8fae7d"/></svg><span>〇〇不動産<small>REAL ESTATE</small></span></a>
+  <span>© 〇〇不動産</span>
+</div></footer>
 
 <!-- サイトをレンタルサーバーに置く場合は、次の行の // を消してCloudflareのURLを入れる -->
-<script>// window.BUKKEN_API_BASE = 'https://fudosan-site.xxxx.workers.dev';</script>
+<script>// window.BUKKEN_API_BASE = 'https://mazuhaa.xxxx.workers.dev';</script>
 <script src="js/bukken-common.js"></script>
 <script src="js/bukken.js"></script>
+<script>
+{
+  const els = document.querySelectorAll('.fade');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    els.forEach((el) => io.observe(el));
+  } else els.forEach((el) => el.classList.add('in'));
+}
+</script>
 </body>
 </html>
