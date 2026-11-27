@@ -16,6 +16,19 @@ const PHOTO_KEY_RE = /^[0-9a-f-]{36}\.(jpg|png|webp)$/;
 const MAX_PHOTOS = 6;
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
+/* 最初の1回だけ、データの表を自動で作る */
+const SCHEMA = [
+  "CREATE TABLE IF NOT EXISTS properties ( id INTEGER PRIMARY KEY AUTOINCREMENT, area TEXT NOT NULL, land_type TEXT NOT NULL, price_man INTEGER, land_area REAL, has_building INTEGER NOT NULL DEFAULT 0, building_year INTEGER, building_structure TEXT, building_layout TEXT, building_area REAL, comment TEXT, photos TEXT NOT NULL DEFAULT '[]', published INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT (datetime('now')), updated_at TEXT NOT NULL DEFAULT (datetime('now')) )",
+  "CREATE INDEX IF NOT EXISTS idx_properties_pub ON properties (published, created_at)"
+];
+let schemaReady = null;
+function ensureSchema(env) {
+  if (!schemaReady) {
+    schemaReady = env.DB.batch(SCHEMA.map((sql) => env.DB.prepare(sql))).catch((e) => { schemaReady = null; throw e; });
+  }
+  return schemaReady;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -23,6 +36,7 @@ export default {
     const method = request.method;
 
     try {
+      if (path.startsWith('/api/')) await ensureSchema(env);
       if (method === 'OPTIONS' && path.startsWith('/api/')) return withCors(env, request, new Response(null, { status: 204 }));
 
       // ---- 公開用（だれでも見られる） ----
@@ -212,6 +226,7 @@ function secretOf(env) {
 }
 
 async function login(request, env) {
+  if (!env.ADMIN_PASSWORD) return json({ error: 'パスワードがまだ設定されていません（Cloudflareで ADMIN_PASSWORD を設定してください）' }, 503);
   const { password } = await request.json().catch(() => ({}));
   const secret = secretOf(env);
   // 長さの違いなどで差が出ないよう、両方を署名してから比べる

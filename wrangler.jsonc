@@ -1,19 +1,15 @@
 {
   // Cloudflare の設定ファイル
-  "name": "fudosan-site",
+  // データ（D1）と写真（KV）の置き場所は、初回の公開時に自動で作られる（IDを書かなくてよい）
+  "name": "mazuhaa",
   "main": "src/index.js",
   "compatibility_date": "2026-06-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "fudosan-db",
-      "database_id": "282c8c6b-7118-430d-8632-ac3770182827"
-    }
+    { "binding": "DB", "database_name": "mazuhaa-db" }
   ],
-  // 写真の置き場所（KV）
   "kv_namespaces": [
-    { "binding": "PHOTOS", "id": "0736ef0eaa0c4b25b7c8345317549a78" }
+    { "binding": "PHOTOS" }
   ],
   "vars": {
     // サイトのHTMLをレンタルサーバーに置く場合だけ、そのURLを入れる（例 "https://example.co.jp"）

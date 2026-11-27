@@ -276,7 +276,7 @@
         var pw = root.querySelector('#ad-pw').value;
         setBusy('確認しています…');
         api.login(pw).then(function () { setBusy(''); return load(); })
-          .catch(function () { setBusy(''); toast('パスワードが違います'); });
+          .catch(function (err) { setBusy(''); toast(err.message || 'パスワードが違います'); });
         return;
       }
       if (e.target.id !== 'ad-form') return;
