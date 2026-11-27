@@ -39,7 +39,7 @@
 
   /* ---- 写真をスマホ向けに小さくしてから送る ---- */
   function resizeImage(file, max, quality) {
-    max = max || 1600; quality = quality || 0.85;
+    max = max || 1400; quality = quality || 0.8;
     return new Promise(function (resolve, reject) {
       var url = URL.createObjectURL(file);
       var img = new Image();

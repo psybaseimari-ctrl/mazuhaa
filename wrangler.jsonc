@@ -11,8 +11,9 @@
       "database_id": "282c8c6b-7118-430d-8632-ac3770182827"
     }
   ],
-  "r2_buckets": [
-    { "binding": "PHOTOS", "bucket_name": "fudosan-photos" }
+  // 写真の置き場所（KV）
+  "kv_namespaces": [
+    { "binding": "PHOTOS", "id": "0736ef0eaa0c4b25b7c8345317549a78" }
   ],
   "vars": {
     // サイトのHTMLをレンタルサーバーに置く場合だけ、そのURLを入れる（例 "https://example.co.jp"）

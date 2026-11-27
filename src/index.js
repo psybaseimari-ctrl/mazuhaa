@@ -1,7 +1,7 @@
 /*
   Cloudflare Worker：物件データの保存と配信
   - 物件の文字データ … D1（binding: DB）
-  - 写真 …………………… R2（binding: PHOTOS）
+  - 写真 …………………… KV（binding: PHOTOS）※カード登録なしで使える
   - HTML・CSS・JS ……… public フォルダ（binding: ASSETS）
 
   秘密の値（wrangler secret put で設定）
@@ -14,10 +14,10 @@
 const SESSION_DAYS = 30;
 const PHOTO_KEY_RE = /^[0-9a-f-]{36}\.(jpg|png|webp)$/;
 const MAX_PHOTOS = 6;
-const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
     const method = request.method;
@@ -29,7 +29,7 @@ export default {
       if (path === '/api/properties' && method === 'GET') return withCors(env, request, await listPublic(env));
       let m = path.match(/^\/api\/properties\/(\d+)$/);
       if (m && method === 'GET') return withCors(env, request, await getPublic(env, Number(m[1])));
-      if (path.startsWith('/photos/') && method === 'GET') return servePhoto(env, decodeURIComponent(path.slice(8)));
+      if (path.startsWith('/photos/') && method === 'GET') return servePhoto(request, env, ctx, decodeURIComponent(path.slice(8)));
 
       // ---- ログイン ----
       if (path === '/api/login' && method === 'POST') return withCors(env, request, await login(request, env));
@@ -65,14 +65,26 @@ async function getPublic(env, id) {
   return json({ item: toItem(row) }, 200, { 'cache-control': 'no-cache' });
 }
 
-async function servePhoto(env, key) {
+async function servePhoto(request, env, ctx, key) {
   if (!PHOTO_KEY_RE.test(key)) return new Response('not found', { status: 404 });
-  const obj = await env.PHOTOS.get(key);
-  if (!obj) return new Response('not found', { status: 404 });
-  const headers = new Headers();
-  obj.writeHttpMetadata(headers);
-  headers.set('cache-control', 'public, max-age=31536000, immutable');
-  return new Response(obj.body, { headers });
+  // 一度出した写真はCloudflareの近くのサーバーに覚えさせ、KVの読み出し回数を節約する
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const hit = cache && (await cache.match(request));
+  if (hit) return hit;
+  const { value, metadata } = await env.PHOTOS.getWithMetadata(key, { type: 'arrayBuffer' });
+  if (!value) return new Response('not found', { status: 404 });
+  const res = new Response(value, {
+    headers: {
+      'content-type': (metadata && metadata.contentType) || 'image/jpeg',
+      'cache-control': 'public, max-age=31536000, immutable'
+    }
+  });
+  if (cache && ctx) ctx.waitUntil(cache.put(request, res.clone()));
+  return res;
+}
+
+async function deletePhotos(env, keys) {
+  await Promise.all(keys.map((k) => env.PHOTOS.delete(k)));
 }
 
 /* ---------------- 更新用 ---------------- */
@@ -105,7 +117,7 @@ async function admin(request, env, sub, method) {
     if (!ext) return json({ error: 'この形式の写真は使えません' }, 400);
     if (file.size > MAX_PHOTO_BYTES) return json({ error: '写真が大きすぎます' }, 400);
     const key = `${crypto.randomUUID()}.${ext}`;
-    await env.PHOTOS.put(key, file.stream(), { httpMetadata: { contentType: type } });
+    await env.PHOTOS.put(key, await file.arrayBuffer(), { metadata: { contentType: type } });
     return json({ ok: true, key });
   }
 
@@ -132,14 +144,14 @@ async function admin(request, env, sub, method) {
       ).bind(...values(p), id).run();
       // 外した写真は保存場所からも消す
       const removed = parsePhotos(old.photos).filter((k) => !p.photos.includes(k));
-      if (removed.length) await env.PHOTOS.delete(removed);
+      if (removed.length) await deletePhotos(env, removed);
       return json({ ok: true });
     }
 
     if (!m[2] && method === 'DELETE') {
       await env.DB.prepare('DELETE FROM properties WHERE id = ?').bind(id).run();
       const keys = parsePhotos(old.photos);
-      if (keys.length) await env.PHOTOS.delete(keys);
+      if (keys.length) await deletePhotos(env, keys);
       return json({ ok: true });
     }
   }

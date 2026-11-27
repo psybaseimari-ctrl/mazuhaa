@@ -1,7 +1,7 @@
 # 不動産サイト＋物件更新アプリ（試作）
 
 HTMLで作ったホームページに「物件の枠」を作っておき、その中身を更新アプリ（`/admin/`）から入れる仕組みです。
-物件のデータと写真は Cloudflare に保存されます。PHP は使いません。
+物件のデータ（D1）と写真（KV）は Cloudflare に保存されます。PHP は使いません。カードの登録なしで動きます。
 
 ## できること
 - 写真（1〜6枚）・場所（地名まで）・土地の種類・価格・土地の広さ・建物の情報・ひとことを登録
@@ -38,7 +38,7 @@ wrangler.jsonc       Cloudflare の設定
 2. `npx wrangler login`（ブラウザで Cloudflare にログイン）
 3. `npx wrangler d1 create fudosan-db` → 表示された `database_id` を `wrangler.jsonc` に貼る
 4. `npm run db:init`（データの表を作る）
-5. `npx wrangler r2 bucket create fudosan-photos`（写真の置き場所を作る）
+5. `npx wrangler kv namespace create fudosan-photos` → 表示された `id` を `wrangler.jsonc` の `kv_namespaces` に貼る（写真の置き場所）
 6. `npx wrangler secret put ADMIN_PASSWORD`（更新アプリのパスワードを決める）
 7. `npx wrangler secret put SESSION_SECRET`（40文字くらいの、でたらめな英数字を入れる）
 8. `npm run deploy`
@@ -64,4 +64,4 @@ Cloudflare の管理画面で、この Worker の「設定 → ドメインと�
 - パスワードを変える … `npx wrangler secret put ADMIN_PASSWORD`
 
 ## 費用の目安
-小さな会社のサイトなら、Cloudflare の無料の範囲（Workers・D1・R2）でまず収まります。写真の置き場所（R2）を使うには、カードの登録が必要な場合があります。
+小さな会社のサイトなら、Cloudflare の無料の範囲（Workers・D1・KV）で収まります。写真は1枚200KB前後に縮めて保存するので、無料枠（1GB）で数千枚入ります。KV の無料枠は書き込みが1日1,000回までですが、物件の登録には十分です。
